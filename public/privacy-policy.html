@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad | Leo Galeano</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-base: #040414;
+        --text-muted: #d9d5fc;
+        --accent-violet: #5706f3;
+        --accent-cyan: #24c1fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      /* Personalización de Scrollbar (Estilo Zenith) */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-base);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e1e2e;
+        border-radius: 5px;
+        border: 2px solid var(--bg-base);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #2d2d44;
+      }
+
+      /* Selección de texto */
+      ::selection {
+        background: rgba(87, 6, 243, 0.3);
+        color: white;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        line-height: 1.7;
+        background-color: var(--bg-base);
+        color: var(--text-muted);
+        min-height: 100vh;
+        padding: 0;
+        /* Fondo Zenith Sutil: Un glow violeta muy suave en la parte superior */
+        background-image: radial-gradient(
+          circle at 50% 0%,
+          rgba(87, 6, 243, 0.15),
+          transparent 50%
+        );
+        background-attachment: fixed;
+      }
+
+      /* CONTENEDOR PRINCIPAL */
+      .container {
+        width: 100%;
+        margin: 0 auto;
+        background: transparent;
+        padding: 1.5rem 2rem;
+      }
+
+      /* TIPOGRAFÍA */
+      h1 {
+        color: #ffffff;
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        line-height: 1.1;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        color: #ffffff;
+        font-size: 1.5rem;
+        margin-top: 3rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-weight: 700;
+      }
+
+      h3 {
+        color: var(--accent-cyan);
+        font-size: 1.25rem;
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+      }
+
+      h4 {
+        color: #a78bfa;
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      p,
+      ul {
+        margin-bottom: 1.25rem;
+        opacity: 0.9;
+        font-size: 1.05rem;
+      }
+      ul {
+        margin-left: 1.2rem;
+        padding-left: 0;
+      }
+      li {
+        margin-bottom: 0.5rem;
+        position: relative;
+      }
+
+      /* Bullet points personalizados */
+      ul li::marker {
+        color: var(--accent-violet);
+      }
+
+      strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      /* ELEMENTOS DE DISEÑO */
+      .highlight {
+        background: rgba(87, 6, 243, 0.08);
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(87, 6, 243, 0.2);
+        margin-bottom: 2.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+        margin-top: 1rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .back-link:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        transform: translateX(-3px);
+      }
+
+      .contact-box {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03) 0%,
+          rgba(255, 255, 255, 0.01) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+      }
+      .contact-box h2 {
+        margin-top: 0;
+        border-bottom: none;
+        font-size: 1.5rem;
+      }
+
+      a {
+        color: var(--accent-cyan);
+        text-decoration: none;
+        transition: color 0.2s;
+        border-bottom: 1px solid transparent;
+      }
+      a:hover {
+        border-bottom-color: var(--accent-cyan);
+      }
+      .back-link:hover {
+        border-bottom-color: transparent;
+      } /* Excepción para el botón volver */
+
+      code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        font-family: "Menlo", "Monaco", monospace;
+        font-size: 0.9em;
+        color: #e2e8f0;
+      }
+
+      /* --- DESKTOP --- */
+      @media (min-width: 768px) {
+        body {
+          padding: 4rem 0;
+        }
+        .container {
+          max-width: 900px; /* Ancho de lectura óptimo */
+
+          /* Efecto Glassmorphism Zenith */
+          background: rgba(4, 4, 20, 0.4); /* Base oscura semitransparente */
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+          border-radius: 1.5rem;
+          padding: 4rem 5rem;
+        }
+        h1 {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <a href="/" class="back-link">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Volver al Portfolio
+      </a>
+
+      <h1>Política de Privacidad</h1>
+
+      <div class="highlight">
+        <p
+          style="
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+          "
+        >
+          Última actualización
+        </p>
+        <p style="margin: 0; font-size: 1.1rem; color: white; font-weight: 500">
+          19 de noviembre de 2025
+        </p>
+      </div>
+
+      <p>
+        Esta política se aplica a los servicios digitales de
+        <strong>Leo Galeano</strong>, incluyendo el
+        <a href="https://leogaleano.vercel.app">Portfolio Personal</a> y el
+        <a href="https://cv-leogaleano.vercel.app">CV Online Interactivo</a>.
+      </p>
+
+      <h2>1. Información que Recopilamos</h2>
+
+      <h3>Información que Proporcionas Directamente</h3>
+      <p>Cuando utilizas nuestros formularios de contacto, recopilamos:</p>
+      <ul>
+        <li>
+          <strong>Datos personales:</strong> Nombre, apellido, correo
+          electrónico.
+        </li>
+        <li>
+          <strong>Datos de contacto adicionales:</strong> Número de teléfono
+          (opcional) u otros medios preferidos.
+        </li>
+        <li>
+          <strong>Mensaje:</strong> El contenido de tu consulta profesional o
+          propuesta de proyecto.
+        </li>
+      </ul>
+
+      <h3>Información Recopilada Automáticamente</h3>
+      <p>
+        Para garantizar la seguridad, el rendimiento y la mejora continua de
+        nuestros servicios, recopilamos:
+      </p>
+      <ul>
+        <li>
+          <strong>Información técnica:</strong> Dirección IP (anonimizada donde
+          sea posible), tipo de navegador, dispositivo y sistema operativo.
+        </li>
+        <li>
+          <strong>Datos de navegación:</strong> Interacciones con las páginas,
+          tiempo de permanencia y fuentes de tráfico.
+        </li>
+        <li>
+          <strong>Cookies:</strong> Pequeños archivos de datos para analítica y
+          preferencias.
+        </li>
+      </ul>
+
+      <h2>2. Uso de la Información</h2>
+
+      <h3>Propósitos Principales</h3>
+      <ul>
+        <li>
+          <strong>Comunicación Profesional:</strong> Responder a tus consultas
+          laborales o de colaboración.
+        </li>
+        <li>
+          <strong>Gestión de Leads:</strong> Procesar tu contacto a través de
+          nuestro CRM (HubSpot) para un seguimiento eficiente.
+        </li>
+        <li>
+          <strong>Optimización:</strong> Analizar métricas de rendimiento para
+          mejorar la experiencia de usuario (UX).
+        </li>
+      </ul>
+
+      <h3>Base Legal (GDPR)</h3>
+      <ul>
+        <li>
+          <strong>Consentimiento:</strong> Requerido explícitamente para cookies
+          de analítica y marketing (vía Consent Mode v2).
+        </li>
+        <li>
+          <strong>Interés Legítimo:</strong> Para responder a comunicaciones
+          iniciadas por el usuario y asegurar la integridad del sitio.
+        </li>
+      </ul>
+
+      <h2>3. Cookies y Tecnologías de Seguimiento</h2>
+
+      <h3>Tipos de Cookies Utilizadas</h3>
+
+      <h4>Cookies Esenciales (Siempre Activas)</h4>
+      <ul>
+        <li>
+          <strong>Funcionalidad:</strong> Necesarias para la navegación,
+          seguridad (protección contra bots) y recordar tu elección de
+          privacidad.
+        </li>
+      </ul>
+
+      <h4>Cookies Analíticas (Requieren Consentimiento)</h4>
+      <p>
+        Utilizamos Google Analytics 4 para entender el tráfico. Esta política
+        cubre las propiedades de medición de nuestros dos sitios principales:
+      </p>
+      <ul>
+        <li>
+          <strong>Portfolio Personal:</strong> Propiedad GA4
+          (<code>G-SKXCYQ2C58</code>)
+        </li>
+        <li>
+          <strong>CV Online:</strong> Propiedad GA4 (<code>G-GKY94EY8CK</code>)
+        </li>
+        <li>
+          <strong>Vercel Analytics:</strong> Métricas de rendimiento de servidor
+          y Core Web Vitals (sin identificación personal).
+        </li>
+      </ul>
+
+      <h4>Cookies de Marketing (Requieren Consentimiento)</h4>
+      <ul>
+        <li>
+          <strong>HubSpot:</strong> Utilizado para vincular tu visita con el
+          envío del formulario, permitiéndonos ofrecer una respuesta más
+          contextualizada.
+        </li>
+        <li>
+          <strong>Google Ads/AdSense:</strong> (Si aplica) Para medir la
+          efectividad de campañas publicitarias.
+        </li>
+      </ul>
+
+      <h3>Control de Privacidad</h3>
+      <p>Respetamos tu derecho a decidir. Puedes gestionar tus preferencias:</p>
+      <ul>
+        <li>
+          <strong>Banner de Consentimiento:</strong> Disponible al pie de la
+          página en tu primera visita o tras limpiar caché.
+        </li>
+        <li>
+          <strong>Configuración del Navegador:</strong> Puedes bloquear cookies
+          de terceros desde los ajustes de tu navegador.
+        </li>
+      </ul>
+
+      <h2>4. Terceros y Transferencia de Datos</h2>
+
+      <p>
+        Compartimos datos estrictamente necesarios con proveedores de confianza
+        que garantizan la seguridad de la información:
+      </p>
+      <ul>
+        <li>
+          <strong>HubSpot CRM:</strong> Procesamiento y almacenamiento seguro de
+          datos de contacto.
+        </li>
+        <li>
+          <strong>Google (Analytics/Ads):</strong> Procesamiento de datos de
+          tráfico (sujeto a tu consentimiento).
+        </li>
+        <li>
+          <strong>Vercel Inc.:</strong> Proveedor de alojamiento web y seguridad
+          de infraestructura.
+        </li>
+      </ul>
+      <p>
+        Nos aseguramos de que estos proveedores cumplan con estándares
+        internacionales de protección de datos (como el Marco de Privacidad de
+        Datos UE-EE.UU.).
+      </p>
+
+      <h2>5. Tus Derechos</h2>
+      <p>
+        Tienes derecho a acceder, rectificar o solicitar la eliminación de tus
+        datos personales. También puedes retirar tu consentimiento para el
+        procesamiento de datos en cualquier momento.
+      </p>
+
+      <div class="contact-box">
+        <h2>6. Contacto</h2>
+        <p>
+          Si tienes dudas sobre esta política o deseas ejercer tus derechos,
+          contáctame directamente:
+        </p>
+        <ul>
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:leogaleano.pro@gmail.com"
+              >leogaleano.pro@gmail.com</a
+            >
+          </li>
+          <li>
+            <strong>LinkedIn:</strong>
+            <a
+              href="https://linkedin.com/in/leonardogaleano"
+              target="_blank"
+              rel="noopener"
+              >[YOUR_NAME]</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

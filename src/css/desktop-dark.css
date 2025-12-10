@@ -1,0 +1,38 @@
+/* DESKTOP DARK MODE — Restored Aesthetics */
+
+/* Card Glass: Restauramos el tinte violeta/azul sutil en el fondo y el borde */
+.card-glass { 
+    /* Fondo: Más oscuro pero con tinte de color, no gris plano */
+    background: linear-gradient(180deg, rgba(20, 20, 60, 0.6), rgba(10, 10, 40, 0.4)); 
+    backdrop-filter: blur(12px); 
+    /* Borde: Sutilmente luminoso */
+    border: 1px solid rgba(100, 100, 255, 0.1); 
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease; 
+}
+
+/* Hover: Recuperamos el "Zoom" (transform) y el Glow de color */
+.card-glass:hover { 
+    transform: translateY(-5px) scale(1.01); 
+    border-color: rgba(130, 100, 255, 0.3); 
+    box-shadow: 0 15px 35px -5px rgba(87, 6, 243, 0.25), 0 0 10px rgba(36, 193, 251, 0.1); 
+    z-index: 10;
+}
+
+/* Border Glow: Usamos el gradiente primario definido en Tailwind */
+.border-glow-1 { 
+    position: relative; 
+}
+.border-glow-1::before { 
+    content:""; 
+    position:absolute; 
+    inset:-1px; 
+    border-radius: inherit; 
+    padding: 1px; 
+    /* Importante: Usamos la variable que expusimos o el gradiente directo si falla */
+    background: linear-gradient(135deg, #5706f3, #24c1fb); 
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); 
+    -webkit-mask-composite: xor; 
+    mask-composite: exclude; 
+    opacity: 0.5; 
+    pointer-events: none; 
+}

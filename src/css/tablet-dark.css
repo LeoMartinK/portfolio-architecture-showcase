@@ -1,0 +1,73 @@
+/* TABLET DARK MODE — Leo Galeano Portfolio */
+/* Platform: Tablets (768px - 1024px) */
+/* Spacing and touch-friendly adjustments for tablet devices */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Container adjustments */
+  .max-w-\[1100px\] {
+    padding-left: 1.75rem; /* 28px */
+    padding-right: 1.75rem; /* 28px */
+  }
+  
+  /* Typography adjustments */
+  h1 {
+    font-size: 2.75rem; /* slightly smaller than desktop */
+    line-height: 1.15;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  
+  /* Grid adjustments - 2 columns for better tablet experience */
+  #services .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem; /* 24px */
+  }
+  
+  .grid.md\:grid-cols-2 {
+    gap: 1.5rem; /* 24px */
+  }
+  
+  .grid.md\:grid-cols-3 {
+    gap: 1rem; /* 16px for 3-col grids */
+  }
+  
+  /* Card padding adjustments */
+  .card-glass {
+    padding: 1.375rem; /* 22px - between mobile and desktop */
+  }
+  
+  /* Navigation touch targets */
+  .link-underline {
+    padding: 0.75rem 0.875rem; /* 12px 14px - more tap-friendly */
+  }
+  
+  /* Button adjustments for touch */
+  .btn-ghost {
+    min-height: 2.75rem; /* 44px minimum tap target */
+    padding: 0.75rem 1rem;
+  }
+  
+  .tag {
+    min-height: 2.75rem; /* 44px minimum tap target */
+    padding: 0.5rem 0.75rem;
+  }
+  
+  /* Hero section adjustments */
+  .hero-title {
+    font-size: 3rem; /* between mobile 2.25rem and desktop 3.75rem */
+  }
+  
+  /* Section spacing */
+  section {
+    margin-top: 3.5rem; /* 56px - slightly more breathing room */
+  }
+  
+  /* Avatar container */
+  .w-48.h-48.sm\:w-60.sm\:h-60.md\:w-64.md\:h-64 {
+    width: 14rem; /* 224px */
+    height: 14rem; /* 224px */
+  }
+}

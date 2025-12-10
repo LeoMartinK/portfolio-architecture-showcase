@@ -1,0 +1,13 @@
+/* FORM MOBILE DARK MODE — ContactForm component */
+/* Platform: Mobile & Small Tablets (<768px) */
+
+@media (max-width: 767px) {
+  .form-container { padding: 1.5rem; border-radius: 0.75rem; }
+  .form-grid { gap: 1.25rem; }
+  .form-grid-cols { grid-template-columns: 1fr; gap: 1.25rem; }
+  .form-input { padding: 0.875rem; font-size: 1rem; }
+  .form-textarea { min-height: 100px; }
+  .form-submit { padding: 1rem 1.5rem; font-size: 1rem; }
+  .form-label { font-size: 0.9rem; }
+  .form-note { font-size: 0.8rem; text-align: center; }
+}

@@ -1,0 +1,37 @@
+# Robots.txt para Leo Galeano Portfolio
+# https://leogaleano.vercel.app/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://leogaleano.vercel.app/sitemap.xml
+
+# Optimal crawl delay
+Crawl-delay: 1
+
+# Específicos para motores de búsqueda principales
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Bloquear archivos innecesarios
+Disallow: /*.json$
+Disallow: /src/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /.vercel/
+
+# Permitir recursos importantes para indexación
+Allow: /leo-galeano-cv.pdf
+Allow: /avatar.jpg
+Allow: /og-image.png
+Allow: /*.css$
+Allow: /*.js$

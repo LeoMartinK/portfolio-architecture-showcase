@@ -1,0 +1,17 @@
+/* BACKUP BEFORE RESTORE TO CBDE866 - 2025-11-03_17-30 */
+
+/* This is the current App.jsx before restoring to cbde866 */
+/* File was: src/App.jsx */
+/* SHA: 16e645bb5fa355a64127cf0cd8572a1fc9898bf6 */
+/* Created: 2025-11-03T17:16:57Z */
+
+/*
+import React, { useState, useEffect } from 'react'
+import './index.css'
+import './mobile-fixes.css'
+import Loader from './components/Loader.jsx'
+
+export default function App() {
+  // ... [truncated backup content] ...
+}
+*/

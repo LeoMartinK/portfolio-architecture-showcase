@@ -1,0 +1,107 @@
+import React, { useState, useEffect, lazy, Suspense } from 'react'
+import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
+import './index.css'
+import ConsentBanner from '../components/ConsentBanner.jsx'
+import { isLikelyEEA } from '../utils/region.js'
+
+const HomePage = lazy(() => import('../pages/HomePage.jsx'))
+const ProjectsPage = lazy(() => import('../pages/ProjectsPage.jsx'))
+const ExperiencePage = lazy(() => import('../pages/ExperiencePage.jsx'))
+const BlogPage = lazy(() => import('../pages/BlogPage.jsx'))
+const ArticlePage = lazy(() => import('../pages/ArticlePage.jsx'))
+const PrivacyPolicy = lazy(() => import('../pages/PrivacyPolicy.jsx'))
+
+const PageFallback = () => <div className="min-h-screen flex items-center justify-center">Cargando...</div>
+
+export default function App() {
+  const [open, setOpen] = useState(false)
+  const [showLocalConsent, setShowLocalConsent] = useState(false)
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  useEffect(() => { setOpen(false) }, [location.pathname])
+  useEffect(() => { if (!location.hash && !location.state?.scrollTo) window.scrollTo(0,0) }, [location.pathname])
+  useEffect(() => {
+    const onEsc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onEsc)
+    return () => window.removeEventListener('keydown', onEsc)
+  }, [])
+  useEffect(() => { setShowLocalConsent(!isLikelyEEA()) }, [])
+
+  // Navega al home y scrollea la sección
+  const handleSectionClick = (e, sectionId) => {
+    e.preventDefault()
+    setOpen(false)
+    navigate('/', { state: { scrollTo: sectionId } })
+  }
+
+  // Navega al Hero (parte superior)
+  const handleHomeClick = (e) => {
+    e.preventDefault()
+    setOpen(false)
+    navigate('/', { state: { scrollTo: 'hero' } })
+  }
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-1)] text-[var(--muted)] antialiased">
+      <header className="sticky top-0 z-40 border-b border-[rgba(255,255,255,0.06)] bg-[rgba(4,4,20,0.45)] backdrop-blur-md">
+        <nav className="max-w-[1100px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <Link to="/" onClick={handleHomeClick} className="logo">LEO GALEANO</Link>
+          <ul className="hidden md:flex gap-4 items-center">
+            <li><Link to="/" onClick={handleHomeClick} className="link-underline">Inicio</Link></li>
+            <li><Link to="/about" className="link-underline" onClick={e=>handleSectionClick(e,'about')}>Sobre</Link></li>
+            <li><Link to="/services" className="link-underline" onClick={e=>handleSectionClick(e,'services')}>Servicios</Link></li>
+            <li><Link to="/" className="link-underline" onClick={e=>handleSectionClick(e,'projects')}>Proyectos</Link></li>
+            <li><Link to="/" className="link-underline" onClick={e=>handleSectionClick(e,'experience')}>Experiencia</Link></li>
+            <li><Link to="/skills" className="link-underline" onClick={e=>handleSectionClick(e,'skills')}>Habilidades</Link></li>
+            <li><Link to="/blog" className="link-underline">Blog</Link></li>
+            <li><Link to="/contact" className="link-underline" onClick={e=>handleSectionClick(e,'contact')}>Contactar</Link></li>
+          </ul>
+          <button  aria-label="Abrir menú" className="md:hidden relative w-9 h-9 rounded-lg border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)]" onClick={() => setOpen(v=>!v)}>
+            <span className={`absolute left-2 right-2 top-3 h-0.5 bg-white transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`}></span>
+            <span className={`absolute left-2 right-2 top-4.5 h-0.5 bg-white transition-opacity ${open ? 'opacity-0' : 'opacity-100'}`}></span>
+            <span className={`absolute left-2 right-2 top-6 h-0.5 bg-white transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`}></span>
+          </button>
+        </nav>
+        {open && (
+          <div className="md:hidden border-t border-[rgba(255,255,255,0.06)] bg-[rgba(4,4,20,0.95)] backdrop-blur-md">
+            <ul className="flex flex-col gap-2 p-4">
+              <li><Link to="/" onClick={handleHomeClick} className="block py-2 hover:text-white transition-colors">Inicio</Link></li>
+              <li><Link to="/about" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'about')}>Sobre</Link></li>
+              <li><Link to="/services" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'services')}>Servicios</Link></li>
+              <li><Link to="/" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'projects')}>Proyectos</Link></li>
+              <li><Link to="/" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'experience')}>Experiencia</Link></li>
+              <li><Link to="/skills" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'skills')}>Habilidades</Link></li>
+              <li><Link to="/blog" className="block py-2 hover:text-white transition-colors">Blog</Link></li>
+              <li><Link to="/contact" className="block py-2 hover:text-white transition-colors" onClick={e=>handleSectionClick(e,'contact')}>Contactar</Link></li>
+            </ul>
+          </div>
+        )}
+      </header>
+      <main className="max-w-[1100px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            {/* Rutas de secciones que redirigen al HomePage con scroll */}
+            <Route path="/about" element={<HomePage />} />
+            <Route path="/services" element={<HomePage />} />
+            <Route path="/skills" element={<HomePage />} />
+            <Route path="/contact" element={<HomePage />} />
+            {/* Rutas de páginas completas */}
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<ArticlePage />} />
+            <Route path="/privacidad" element={<PrivacyPolicy />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <footer className="mt-24 py-10 text-center text-sm text-[var(--muted)]">
+        <p className="mb-2">Este portfolio es un reflejo de mi propósito: conectar, impulsar y crear valor.</p>
+        <p className="opacity-60">Gracias por llegar hasta aquí ✨</p>
+        <p className="mt-4 opacity-50 text-xs">© {new Date().getFullYear()} Leo Galeano — Hecho con 💜 desde Misiones | <Link to="/privacidad" className="hover:text-white transition-colors">Política de Privacidad</Link></p>
+      </footer>
+      {showLocalConsent && <ConsentBanner />}
+    </div>
+  )
+}

@@ -1,0 +1,19 @@
+/* BACKUP CREATED: 2025-11-04 12:00 before CSS reorganization */
+/* Original mobile-fixes.css content before moving to css/mobile-dark.css */
+
+/* mobile drawer panel background fix (crystal style) */
+.mobile-drawer{
+  background:
+    linear-gradient(180deg, rgba(10,10,30,0.98), rgba(10,10,30,0.965)) /* crystal tint */,
+    linear-gradient(135deg, rgba(87,6,243,0.08), rgba(36,193,251,0.08));
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  border-left: 1px solid rgba(255,255,255,.08);
+  box-shadow: -18px 0 42px rgba(0,0,0,.45), 0 10px 24px rgba(36,193,251,.10);
+}
+.mobile-drawer .menu-title{color:#fff; opacity:.95}
+.mobile-drawer .close-btn{border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.03)}
+.mobile-drawer .close-btn:hover{background:rgba(255,255,255,.08)}
+
+/* mobile overlay stronger for readability */
+.mobile-overlay{ background: rgba(0,0,0,0.70); backdrop-filter: blur(4px); }

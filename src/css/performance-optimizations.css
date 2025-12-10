@@ -1,0 +1,33 @@
+/* ==========================================
+   7. OPTIMIZACIÓN DE SCROLL PARA ANDROID ANTIGUO
+   ========================================== */
+/* Android antigo: forzar aceleración hardware y scroll suave */
+@media (max-width: 800px) {
+  html, body {
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+    will-change: scroll-position;
+    touch-action: pan-y;
+  }
+
+  /* Desactivar hover mientras se scrollea */
+  .card-glass:hover,
+  .btn-cta:hover,
+  .btn-ghost:hover,
+  .tag:hover {
+    box-shadow: none !important;
+    transform: none !important;
+    border-color: inherit !important;
+  }
+
+  /* Forzar menos repaints durante el scroll */
+  .card-glass,
+  .btn-cta,
+  .btn-ghost,
+  .tag {
+    will-change: auto !important;
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+}

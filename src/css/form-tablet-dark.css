@@ -1,0 +1,25 @@
+/* FORM TABLET DARK MODE — ContactForm component */
+/* Platform: Tablets (768px - 1024px) - Touch optimized */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .form-container { padding: 1.75rem; border-radius: 0.875rem; }
+  .form-grid { gap: 1.5rem; }
+  .form-grid-cols { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .form-input { padding: 1rem 0.875rem; font-size: 1rem; min-height: 48px; }
+  .form-textarea { min-height: 120px; padding: 1rem 0.875rem; }
+  .form-submit { padding: 1rem 1.5rem; min-height: 48px; font-size: 1rem; }
+  .form-label { font-size: 0.9rem; margin-bottom: 0.625rem; }
+  .form-field { margin-bottom: 0.25rem; }
+  .form-error { margin-top: 0.375rem; font-size: 0.875rem; }
+  .form-success-icon { font-size: 3rem; }
+  .form-success-title { font-size: 1.375rem; }
+  .form-note { font-size: 0.875rem; margin-top: 1.25rem; text-align: center; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .form-grid-cols { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  .form-grid-cols { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}

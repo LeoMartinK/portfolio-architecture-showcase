@@ -1,0 +1,78 @@
+/* BACKUP CREATED: 2025-11-04 12:00 before CSS reorganization */
+/* Original enhanced.css content before moving to css/desktop-dark.css */
+
+/* DARK MODE BASE — Leo Galeano Portfolio */
+/* Enhanced palette & effects (extended) */
+/* NO MODIFICAR: usar archivo separado para Light Mode si se necesita en el futuro */
+:root {
+  /* bases */
+  --bg-1: #040414; /* fondo principal */
+  --bg-2: #04043c;
+  --card-1: #040434;
+  --card-2: #04042c;
+  --muted: #d9d5fc;
+  --black: #000000;
+
+  /* violets */
+  --violet-500: #5706f3;
+  --violet-600: #4707a0;
+  --violet-400: #8404dc;
+  --violet-300: #3704c9;
+  --violet-700: #14043c;
+  --violet-800: #0e048c;
+
+  /* blues */
+  --blue-400: #24c1fb;
+  --blue-500: #105af8;
+  --blue-600: #044ca0;
+  --blue-700: #04246b;
+
+  /* utility */
+  --glass: rgba(255,255,255,0.06);
+
+  /* gradients */
+  --grad-primary: linear-gradient(135deg, var(--violet-500), var(--blue-400));
+  --grad-royal: linear-gradient(135deg, var(--violet-600), var(--violet-400));
+  --grad-deep: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+}
+
+/* helpers */
+.bg-grad-primary { background: var(--grad-primary); }
+.bg-grad-royal { background: var(--grad-royal); }
+.bg-grad-deep { background: var(--grad-deep); }
+
+.card-glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); border:1px solid rgba(255,255,255,0.05); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.card-glass:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.10); box-shadow: 0 10px 30px rgba(36,193,251,.15), 0 0 18px rgba(87,6,243,.20); }
+
+.border-glow-1 { position:relative; }
+.border-glow-1::before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background: var(--grad-primary); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity:.35; pointer-events:none; }
+
+.btn-cta { padding:.6rem 1rem; border-radius: 10px; color:white; background: var(--grad-primary); box-shadow: 0 12px 25px rgba(87,6,243,.28); transition: transform .18s ease, box-shadow .18s ease; }
+.btn-cta:hover { background: var(--grad-royal); box-shadow: 0 18px 38px rgba(132,4,220,.35); transform: translateY(-1px); }
+
+/* Menu links: gradient glow underline */
+.link-underline { color: #fff; opacity:.86; position:relative; padding:.25rem .35rem; transition: opacity .15s ease; }
+.link-underline::after { content:""; position:absolute; left:.35rem; right:.35rem; bottom:.08rem; height:2px; border-radius:2px; background: linear-gradient(90deg, var(--violet-500), var(--blue-400)); opacity:0; transform: scaleX(.45); transform-origin:left; transition: opacity .15s ease, transform .22s ease; filter: drop-shadow(0 0 6px rgba(36,193,251,.45)); }
+.link-underline:hover { opacity:1; }
+.link-underline:hover::after { opacity:1; transform: scaleX(1); }
+
+/* Ghost buttons: gradient glow (no gray fill) */
+.btn-ghost { padding:.55rem .9rem; border-radius:10px; color:#fff; background: transparent; border:1px solid rgba(255,255,255,.12); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.btn-ghost:hover { border-color: transparent; box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 26px rgba(36,193,251,.18), 0 0 16px rgba(87,6,243,.35); transform: translateY(-1px); }
+
+/* Chips/tags: glow sutil al hover */
+.tag { display:inline-block; padding:.25rem .5rem; border-radius:999px; border:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.03); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+.tag:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.12); box-shadow: 0 6px 18px rgba(36,193,251,.15), 0 0 12px rgba(87,6,243,.2); }
+
+/* keep previous names for compatibility */
+:root {
+  --bg: var(--bg-1);
+  --card: var(--card-1);
+  --accent: var(--violet-500);
+  --accent-2: var(--blue-400);
+  --accent-3: var(--violet-400);
+  --accent-4: var(--violet-300);
+  --accent-5: var(--blue-600);
+  --gradient-1: var(--grad-primary);
+  --gradient-2: var(--grad-royal);
+}

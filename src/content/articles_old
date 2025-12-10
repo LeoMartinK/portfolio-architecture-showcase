@@ -1,0 +1,259 @@
+// ============================================
+// 📚 ARTÍCULOS DEL BLOG
+// ============================================
+//
+// 📖 CÓMO FUNCIONA:
+// - Los artículos están ordenados por ID (1, 2, 3...)
+// - El artículo con ID más alto = más reciente
+// - SIEMPRE agrega nuevos artículos AL FINAL del array
+//
+// ➕ AGREGAR UN NUEVO ARTÍCULO:
+//
+//   1. Scroll hasta el final de este archivo
+//   2. Copia todo el último objeto { ... } completo
+//   3. Pégalo debajo (antes del corchete final ])
+//   4. Pon una coma después del artículo anterior
+//   5. Cambia el id al siguiente número (ej: de 3 a 4)
+//   6. Cambia el slug (será la URL del artículo)
+//   7. Escribe tu contenido
+//   8. Guarda el archivo
+//   
+//   ✅ ¡Listo! Tu artículo ya está publicado
+//
+// 🔍 DÓNDE SE USA:
+// - Homepage: Muestra el artículo con ID más alto (más reciente)
+// - /blog: Muestra todos en orden inverso (nuevos primero)
+// - /blog/[slug]: Muestra el artículo completo individual
+//
+// 📝 CAMPOS OBLIGATORIOS:
+// - id: Número único (siguiente en la secuencia)
+// - titulo: Título del artículo
+// - slug: URL amigable (sin espacios, minúsculas, guiones)
+// - resumen: Breve descripción (1-2 líneas)
+// - contenido: Texto completo del artículo
+// - fecha: Formato "YYYY-MM-DD"
+// - categoria: Tema principal
+// - tiempoLectura: Ej: "5 min"
+//
+// ============================================
+
+export const articles = [
+  // ─── ARTÍCULO 1 (último = más viejo) ───
+  {
+    id: 1,
+    titulo: "5 Errores Contables Comunes en Emprendimientos",
+    slug: "errores-contables-emprendimientos",
+    resumen: "Evita estos errores frecuentes que pueden afectar la salud financiera de tu negocio. Guía práctica para emprendedores.",
+    contenido: `
+      <h1>5 Errores Contables Comunes en Emprendimientos</h1>
+      
+      <p>Como profesional contable, he visto cómo pequeños errores administrativos pueden convertirse en grandes problemas financieros. Estos son los 5 errores más comunes y cómo evitarlos.</p>
+      
+      <h2>1. Mezclar Finanzas Personales con las del Negocio</h2>
+      <p><strong>El error:</strong> Usar la misma cuenta bancaria para gastos personales y del emprendimiento.</p>
+      <p><strong>La solución:</strong> Abre cuentas separadas desde el día 1. Esto facilita la declaración de impuestos y el seguimiento de ganancias reales.</p>
+      
+      <h2>2. No Realizar Conciliaciones Bancarias Mensuales</h2>
+      <p>Muchos emprendedores revisan su cuenta bancaria solo cuando necesitan dinero. Las conciliaciones mensuales te ayudan a detectar errores, fraudes o pagos duplicados.</p>
+      <p><strong>Recomendación:</strong> Dedica 30 minutos al final de cada mes para comparar tus registros con el estado de cuenta.</p>
+      
+      <h2>3. Olvidar Guardar Comprobantes de Gastos</h2>
+      <p>Sin comprobantes, no puedes deducir gastos legítimos en tu declaración. Usa herramientas digitales para escanear y organizar facturas inmediatamente.</p>
+      
+      <h2>4. No Separar IVA del Precio de Venta</h2>
+      <p>El IVA no es tu ingreso, es dinero que debes al Estado. Calcula siempre el precio sin IVA para conocer tu margen real de ganancia.</p>
+      
+      <h2>5. Posponer la Organización Contable</h2>
+      <p>Esperar hasta fin de año para ordenar las finanzas genera estrés innecesario. Implementa un sistema simple desde el inicio:</p>
+      <ul>
+        <li>Registra ingresos y egresos semanalmente</li>
+        <li>Usa plantillas de Excel o software contable</li>
+        <li>Revisa tus números mensualmente</li>
+      </ul>
+      
+      <h2>Conclusión</h2>
+      <p>La contabilidad no tiene que ser complicada. Con hábitos simples y consistentes, puedes mantener tus finanzas ordenadas y tomar mejores decisiones para tu emprendimiento.</p>
+      
+      <p><em>¿Necesitas ayuda para implementar estos sistemas? Contáctame para una consultoría.</em></p>
+    `,
+    fecha: "2025-10-20",
+    categoria: "Contabilidad",
+    tiempoLectura: "6 min"
+  },
+
+  // ─── ARTÍCULO 2 ───
+  {
+    id: 2,
+    titulo: "Cómo Optimizar tu Perfil de LinkedIn para Conseguir Trabajo Remoto",
+    slug: "optimizar-linkedin-trabajo-remoto",
+    resumen: "Guía paso a paso para transformar tu LinkedIn en una herramienta efectiva de búsqueda de empleo internacional.",
+    contenido: `
+      <h1>Cómo Optimizar tu Perfil de LinkedIn para Conseguir Trabajo Remoto</h1>
+      
+      <p>Después de optimizar decenas de perfiles de LinkedIn, he identificado los elementos clave que aumentan tu visibilidad ante reclutadores internacionales.</p>
+      
+      <h2>1. Foto Profesional es No Negociable</h2>
+      <p>Los perfiles con foto reciben 21 veces más visitas. Usa:</p>
+      <ul>
+        <li>Fondo neutro o profesional</li>
+        <li>Ropa formal o semi-formal</li>
+        <li>Sonrisa natural</li>
+        <li>Buena iluminación</li>
+      </ul>
+      
+      <h2>2. Extracto Orientado a Resultados</h2>
+      <p><strong>Mal ejemplo:</strong> "Soy contador con experiencia en..."</p>
+      <p><strong>Buen ejemplo:</strong> "Ayudo a emprendimientos a optimizar su gestión contable, reduciendo costos administrativos en 30% mediante automatizaciones y procesos eficientes."</p>
+      
+      <h3>Fórmula del Extracto Perfecto:</h3>
+      <ol>
+        <li><strong>Quién eres:</strong> Tu especialidad</li>
+        <li><strong>Qué haces:</strong> Servicios principales</li>
+        <li><strong>Para quién:</strong> Tu cliente ideal</li>
+        <li><strong>Resultados:</strong> Qué logran contigo</li>
+      </ol>
+      
+      <h2>3. Keywords para ATS (Applicant Tracking Systems)</h2>
+      <p>Los sistemas de reclutamiento buscan palabras clave específicas. Incluye en tu perfil:</p>
+      <ul>
+        <li>Habilidades técnicas (Excel avanzado, SAP, QuickBooks)</li>
+        <li>Soft skills (Comunicación, Liderazgo, Resolución de problemas)</li>
+        <li>Certificaciones (CPA, CMA, etc.)</li>
+        <li>Idiomas con nivel (Inglés: Intermedio - B2)</li>
+      </ul>
+      
+      <h2>4. Experiencia con Logros Medibles</h2>
+      <p>No: "Responsable de conciliaciones bancarias"</p>
+      <p>Sí: "Implementé proceso de conciliación automatizada que redujo tiempo de cierre mensual de 5 días a 2 días, mejorando precisión en 98%"</p>
+      
+      <h2>5. Actividad Constante</h2>
+      <p>Publica o comenta al menos 2-3 veces por semana sobre temas de tu industria. Esto aumenta tu visibilidad y demuestra experticia.</p>
+      
+      <h2>6. URL Personalizada</h2>
+      <p>Cambia tu URL de linkedin.com/in/usuario12345 a linkedin.com/in/tunombre</p>
+      
+      <h2>Checklist Final</h2>
+      <ul>
+        <li>☑️ Foto profesional</li>
+        <li>☑️ Banner personalizado</li>
+        <li>☑️ Título con keywords</li>
+        <li>☑️ Extracto orientado a resultados</li>
+        <li>☑️ Experiencia con logros medibles</li>
+        <li>☑️ 50+ conexiones (mínimo)</li>
+        <li>☑️ Actividad semanal</li>
+      </ul>
+      
+      <p><strong>Próximo paso:</strong> Dedica 2 horas este fin de semana para actualizar tu perfil. Los cambios son inmediatos.</p>
+    `,
+    fecha: "2025-10-28",
+    categoria: "Personal Branding",
+    tiempoLectura: "7 min"
+  },
+
+  // ─── ARTÍCULO 3 (ID más alto = más reciente) ───
+  {
+    id: 3,
+    titulo: "Personal Branding para Profesionales Contables: De Invisible a Referente",
+    slug: "personal-branding-profesionales-contables",
+    resumen: "Estrategias concretas para destacar en un mercado saturado y atraer mejores oportunidades laborales.",
+    contenido: `
+      <h1>Personal Branding para Profesionales Contables</h1>
+      
+      <p>La contabilidad tiene fama de ser "aburrida". Pero los profesionales que desarrollan su marca personal logran salarios 40% más altos y mejores condiciones laborales.</p>
+      
+      <h2>Por Qué los Contadores Necesitan Personal Branding</h2>
+      <p>En un mercado donde todos tienen el mismo título y certificaciones similares, tu marca personal es lo que te diferencia. No se trata de ser famoso, sino de ser <strong>memorable</strong> para tu audiencia objetivo.</p>
+      
+      <h2>Paso 1: Define Tu Nicho</h2>
+      <p>"Contador" es demasiado genérico. Especializa:</p>
+      <ul>
+        <li>"Contador para Ecommerce de Argentina"</li>
+        <li>"Especialista en Contabilidad para Startups Tecnológicas"</li>
+        <li>"Consultor Contable para Médicos y Profesionales de la Salud"</li>
+      </ul>
+      <p><strong>Ejercicio:</strong> Completa esta frase: "Ayudo a [quién] a [qué resultado] mediante [cómo]"</p>
+      
+      <h2>Paso 2: Crea Contenido de Valor</h2>
+      <p>No necesitas ser influencer. Comparte:</p>
+      <ul>
+        <li>Tips prácticos ("3 errores en tu declaración de IVA")</li>
+        <li>Casos de éxito anonimizados</li>
+        <li>Explicaciones simples de temas complejos</li>
+        <li>Actualizaciones de normativas</li>
+      </ul>
+      
+      <h3>Fórmula de Contenido 80/20:</h3>
+      <p><strong>80% Educativo:</strong> Comparte conocimiento sin esperar nada a cambio</p>
+      <p><strong>20% Promocional:</strong> Ofrece tus servicios</p>
+      
+      <h2>Paso 3: Plataformas Clave</h2>
+      
+      <h3>LinkedIn (Obligatorio)</h3>
+      <ul>
+        <li>Publica 2-3 veces por semana</li>
+        <li>Comenta en posts de tu industria</li>
+        <li>Conecta con 10 personas nuevas semanalmente</li>
+      </ul>
+      
+      <h3>Instagram (Opcional pero efectivo)</h3>
+      <ul>
+        <li>Carruseles educativos sobre contabilidad</li>
+        <li>Reels explicando conceptos en 60 segundos</li>
+        <li>Historias con tips rápidos</li>
+      </ul>
+      
+      <h2>Paso 4: Networking Estratégico</h2>
+      <p>No vendas en el primer contacto. Construye relaciones:</p>
+      <ol>
+        <li>Identifica 20 clientes ideales en LinkedIn</li>
+        <li>Interactúa con su contenido durante 2 semanas</li>
+        <li>Envía mensaje personalizado ofreciendo valor (no ventas)</li>
+        <li>Programa llamada informal</li>
+      </ol>
+      
+      <h2>Paso 5: Mide y Ajusta</h2>
+      <p>Cada mes, revisa:</p>
+      <ul>
+        <li>¿Cuántas consultas recibiste?</li>
+        <li>¿Qué contenido generó más interacción?</li>
+        <li>¿Qué plataforma te trae mejores contactos?</li>
+      </ul>
+      
+      <h2>Plan de Acción de 30 Días</h2>
+      <p><strong>Semana 1:</strong> Define tu nicho y actualiza perfiles</p>
+      <p><strong>Semana 2:</strong> Crea 10 ideas de contenido</p>
+      <p><strong>Semana 3:</strong> Publica tu primer contenido</p>
+      <p><strong>Semana 4:</strong> Networking activo (conecta con 20 personas)</p>
+      
+      <h2>Conclusión</h2>
+      <p>El personal branding no es vanidad, es estrategia. En 6 meses de consistencia, verás resultados tangibles: más consultas, mejores clientes, mayores ingresos.</p>
+      
+      <p><em>¿Quieres ayuda para desarrollar tu estrategia de branding? Hablemos.</em></p>
+    `,
+    fecha: "2025-11-06",
+    categoria: "Marketing Digital",
+    tiempoLectura: "8 min"
+  }
+
+  // ═══════════════════════════════════════════════
+  // 👇 AGREGA TU PRÓXIMO ARTÍCULO AQUÍ DEBAJO
+  // ═══════════════════════════════════════════════
+  //
+  // EJEMPLO para copiar y pegar:
+  //
+  // ,
+  // {
+  //   id: 4,  // ← Siguiente número
+  //   titulo: "Título de tu nuevo artículo",
+  //   slug: "titulo-articulo",  // ← Sin espacios, minúsculas
+  //   resumen: "Breve descripción del artículo...",
+  //   contenido: `
+  //     <h1>Título Principal</h1>
+  //     <p>Tu contenido aquí...</p>
+  //   `,
+  //   fecha: "2025-11-15",  // ← Formato YYYY-MM-DD
+  //   categoria: "Categoría",
+  //   tiempoLectura: "5 min"
+  // }
+  //
+]

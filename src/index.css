@@ -1,0 +1,59 @@
+@import './css/performance-optimizations.css';
+
+@import './css/desktop-dark.css';
+@import './css/mobile-dark.css';
+@import './css/tablet-dark.css';
+@import './css/form-desktop-dark.css';
+@import './css/form-mobile-dark.css';
+@import './css/form-tablet-dark.css';
+@import './css/consent.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #040414; /* Color base fijo para evitar flash blanco */
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+/* PERSONALIZACIÓN DE SCROLLBAR (Webkit: Chrome, Edge, Safari) */
+
+/* 1. El ancho de la barra */
+::-webkit-scrollbar {
+  width: 10px; /* Lo suficientemente ancha para ser usable, pero fina */
+}
+
+/* 2. El "carril" (Fondo) */
+::-webkit-scrollbar-track {
+  background: #040414; /* Color bg-base: se funde con tu fondo */
+}
+
+/* 3. La "manija" (La parte que se mueve) */
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15); /* Gris/Blanco muy sutil por defecto */
+  border-radius: 999px; /* Bordes totalmente redondos */
+  border: 2px solid #040414; /* Un borde del mismo color del fondo crea un efecto "flotante" */
+}
+
+/* 4. Efecto Hover (Cuando pasas el mouse por la barra) */
+::-webkit-scrollbar-thumb:hover {
+  background: #5706f3; /* ¡BOOM! Se enciende con tu violeta principal */
+}
+
+/* Soporte para Firefox (Estándar moderno) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) #040414;
+}
+/* Light Mode (future) */
+/* @import './css/desktop-light.css'; */
+/* @import './css/mobile-light.css'; */

@@ -1,0 +1,25 @@
+/* DESKTOP LIGHT MODE — Leo Galeano Portfolio */
+/* Platform: Desktop & Large Tablets (≥768px) */
+/* PLACEHOLDER: Light Mode overrides for desktop - NOT ACTIVE YET */
+/* To activate: uncomment import in index.css and implement overrides */
+
+/*
+:root.light {
+  --bg-1: #f5f7fb;
+  --bg-2: #eef2f9;
+  --card-1: #ffffff;
+  --text-1: #0a1022;
+  --text-2: #1b2748;
+  // ... more light overrides
+}
+
+.light .card-glass {
+  // light mode card styles
+}
+
+.light .link-underline {
+  // light mode link styles
+}
+
+// ... more light mode overrides
+*/
